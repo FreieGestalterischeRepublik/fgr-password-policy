@@ -2,7 +2,7 @@
 /**
  * Plugin Name:  FGR Password Policy
  * Description:  Erzwingt sichere Passwörter für ausgewählte Benutzerrollen. Administratoren sind immer verpflichtend eingeschlossen. Werbefrei.
- * Version:      1.0.3
+ * Version:      1.0.4
  * Author:       Freie Gestalterische Republik
  * Author URI:   https://fgr.design
  * License:      GPL-2.0-or-later
@@ -13,7 +13,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'FGR_PP_VERSION', '1.0.3' );
+define( 'FGR_PP_VERSION', '1.0.4' );
 define( 'FGR_PP_DIR',     plugin_dir_path( __FILE__ ) );
 define( 'FGR_PP_URL',     plugin_dir_url( __FILE__ ) );
 
@@ -41,7 +41,7 @@ require_once FGR_PP_DIR . 'includes/class-fgr-pp-settings.php';
 function fgr_pp_get_option(): array {
     $defaults = [
         'roles'            => [ 'administrator' ],
-        'min_length'       => 12,
+        'min_length'       => 24,
         'require_upper'    => true,
         'require_lower'    => true,
         'require_number'   => true,

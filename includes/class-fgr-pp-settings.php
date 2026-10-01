@@ -42,7 +42,7 @@ class FGR_PP_Settings {
 
         $new_opt = [
             'roles'           => $roles,
-            'min_length'      => max( 4, min( 64, (int) ( $_POST['min_length'] ?? 12 ) ) ),
+            'min_length'      => max( 4, min( 64, (int) ( $_POST['min_length'] ?? 24 ) ) ),
             'require_upper'   => ! empty( $_POST['require_upper'] ),
             'require_lower'   => ! empty( $_POST['require_lower'] ),
             'require_number'  => ! empty( $_POST['require_number'] ),
