@@ -88,16 +88,18 @@ class FGR_PP_Enforcer {
         }
     }
 
-    public function check_registration( WP_Error $errors, $sanitized_user_login, $user_email ): void {
-        if ( empty( $_POST['pass1'] ) ) return;
+    /** Filter: muss $errors immer zurückgeben, sonst bricht die WordPress-Registrierung mit einem Fatal Error ab. */
+    public function check_registration( $errors, $sanitized_user_login = '', $user_email = '' ) {
+        if ( ! is_wp_error( $errors ) || empty( $_POST['pass1'] ) ) return $errors;
         // Neue Registrierungen bekommen i.d.R. die Standardrolle (meist Abonnent) –
         // nur relevant, wenn diese Rolle explizit in der Richtlinie enthalten ist.
         $default_role = get_option( 'default_role', 'subscriber' );
-        if ( ! FGR_PP_Validator::roles_require_policy( [ $default_role ] ) ) return;
+        if ( ! FGR_PP_Validator::roles_require_policy( [ $default_role ] ) ) return $errors;
 
         foreach ( FGR_PP_Validator::check( wp_unslash( $_POST['pass1'] ), (string) $sanitized_user_login, (string) $user_email ) as $msg ) {
             $errors->add( 'fgr_pp_weak_password', $msg );
         }
+        return $errors;
     }
 
     public function check_woocommerce_account( WP_Error $errors, $user_param ): void {
